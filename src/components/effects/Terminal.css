@@ -1,0 +1,139 @@
+/* Terminal Animation Styles */
+
+.terminal {
+  background: rgba(10, 10, 20, 0.95);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace;
+  max-width: 500px;
+  width: 100%;
+}
+
+/* Terminal Header */
+.terminal-header {
+  background: linear-gradient(180deg, rgba(60, 60, 70, 0.8) 0%, rgba(40, 40, 50, 0.8) 100%);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.terminal-buttons {
+  position: absolute;
+  left: 1rem;
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.terminal-btn.close {
+  background: #ff5f57;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.terminal-btn.minimize {
+  background: #febc2e;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.terminal-btn.maximize {
+  background: #28c840;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.terminal-btn:hover {
+  filter: brightness(1.2);
+}
+
+.terminal-title {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+}
+
+/* Terminal Body */
+.terminal-body {
+  padding: 1.25rem;
+  min-height: 180px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.terminal-line {
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.terminal-line.output {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  padding-left: 0;
+  white-space: pre-wrap;
+  margin-bottom: 0.75rem;
+}
+
+.terminal-prompt {
+  color: var(--color-accent-cyan);
+  margin-right: 0.5rem;
+}
+
+.terminal-arrow {
+  color: var(--color-accent-pink);
+  margin-right: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.terminal-text {
+  color: #e4e4e7;
+}
+
+.terminal-output {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+}
+
+.terminal-cursor {
+  color: var(--color-accent-cyan);
+  opacity: 0;
+  margin-left: 2px;
+  animation: none;
+}
+
+.terminal-cursor.visible {
+  opacity: 1;
+}
+
+/* Glow effect on hover */
+.terminal:hover {
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(0, 212, 255, 0.3),
+    0 0 30px rgba(0, 212, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .terminal {
+    font-size: 0.8rem;
+  }
+  
+  .terminal-body {
+    padding: 1rem;
+    min-height: 150px;
+  }
+}
